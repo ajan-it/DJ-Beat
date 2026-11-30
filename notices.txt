@@ -1,0 +1,119 @@
+THIRD-PARTY NOTICES — live-visuals core
+
+1. Three.js — https://threejs.org — Copyright 2010-2023 Three.js Authors — MIT License.
+   Bundled (r149) for the 3D world modes.
+
+2. ThreeUI Community — https://github.com/MengTo/threeui — Copyright (c) 2026 Meng To — MIT License.
+   The LANDSCAPE mode (core/src/modes/landscape.world.js) is adapted from the Community component
+   "Landscape" (public/landscape.html): terrain, sky, stars, grass, stones, puddles, rain, snow,
+   lightning, times of day and weathers. Page furniture, audio and building code were removed;
+   rendering was re-plumbed into this engine's pipeline; audio reactions were added.
+
+3. Simplex noise (GLSL) — Ashima Arts / Ian McEwan — MIT License. Used in the shader modes.
+
+4. Paper Shaders — https://shaders.paper.design — Copyright 2026 Paper — Apache License 2.0.
+   Powered by Paper Shaders. Its vertex stage and two fragment shaders (gem smoke, liquid metal; version 0.0.81)
+   run unmodified in the MAQSAD looks (core/src/modes/maqsad-assets.js); the logo pictures they read were prepared
+   once by Paper's own code. Since core-v16 twelve of its fragment shaders (god rays, neuro noise, smoke ring, warp,
+   dithering, metaballs, spiral, colour panels, swirl, liquid metal, gem smoke, voronoi), its settings translations
+   (written out as functions), its option tables and its noise picture also run unmodified in the PAPER looks
+   (core/src/modes/paper-assets.js); the triangle they read is ours, prepared
+   once by Paper's own code. Full licence text: https://www.apache.org/licenses/LICENSE-2.0 — distributed on an
+   "AS IS" basis, without warranties or conditions of any kind.
+
+5. The MAQSAD logo — client material, used with permission for the MAQSAD show (3 October 2026) only.
+
+MIT License (applies to 1–3):
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+4. ThreeUI Community "Structure Flow" collection — https://github.com/MengTo/threeui — Copyright (c) 2026 Meng To — MIT.
+   Thirteen modes in core/src/modes/sf-*.world.js are adapted from: structure-flow (structureFlowRenderer.ts),
+   emerald-horizon (emeraldHorizonShaders.ts), orbital-sphere (orbitalSphereRenderer.ts), dot-matrix
+   (dotMatrixShaders.ts), and the Neuform sources digital-expanse, platform-core, vanguard-dimensional, vertex-9,
+   nexus-topology, julian-vance-nebula, aura-ui-fluid, aeonix-ember-storm, flux-vortex. Page chrome, pointer
+   input, GSAP and the iframe wrappers were removed; each scene was re-plumbed into this engine's world runtime
+   (world.js), given knobs and default audio bindings.
+
+5. ThreeUI Community "Ribbon Field" (ribbonFieldShaders.ts) — Copyright (c) 2026 Meng To — MIT. The RIBBONS
+   shader mode (core/src/modes/ribbons.glsl.js) is written fresh from its technique (gaussian ribbons on sine
+   paths through a dot screen); the ribbon and dot-screen ideas are theirs, the code is ours.
+
+6. ThreeUI Community "Predictive Arc" (predictiveArcRenderer.ts) — Copyright (c) 2026 Meng To — MIT. The ARC
+   shader mode (core/src/modes/arc.glsl.js) is written fresh from its technique (a dot field along a parabola with
+   a wave-modulated luminous core); the idea is theirs, the code is ours.
+
+7. ThreeUI Community "Flow Field" (Portal Field set, neuform flow-field.html) — Copyright (c) 2026 Meng To — MIT.
+   The FLOW world (core/src/modes/flow.world.js) is written fresh from its technique (particles advected by a 3D
+   simplex noise field, trails on a fading canvas); the 3D simplex noise is Stefan Gustavson's public-domain
+   algorithm. The idea is theirs, the code is ours.
+
+8. ThreeUI Community "Cloud Field" (Portal Field set, neuform strata-cloud.html) — Copyright (c) 2026 Meng To —
+   MIT. The STRATA shader mode (core/src/modes/strata.glsl.js) is written fresh from its technique (gradient sky,
+   hashed star layers, fbm ridge silhouettes with rim glow, a cyclic meteor); the idea is theirs, the code is ours.
+
+
+## peerjs 1.5.5 — MIT
+
+Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com. Bundled for the phone link (Brick 006): the pairing
+helper (a WebSocket to a signaling server, by default PeerJS's public one) is contacted only when PHONE is switched on;
+after the introduction the phone and the laptop talk over a WebRTC data connection. Nothing in the rendering path
+uses it. Licence text: https://github.com/peers/peerjs/blob/master/LICENSE
+
+## qrcode-generator 2.0.4 — MIT
+
+Copyright (c) 2009 Kazuhiko Arase. Draws the code the phone scans. Licence text:
+https://github.com/kazuhikoarase/qrcode-generator/blob/master/LICENSE
+
+## Pexels video 19192489 — Pexels licence
+
+"A woman in red standing in front of a red light" by Andres Daza
+(https://www.pexels.com/video/a-woman-in-red-standing-in-front-of-a-red-light-19192489/). The RED DOORS look (core-v20)
+carries her silhouette, cut from the clip into 387 mattes (core/src/modes/red-doors-assets.js). The Pexels licence
+(https://www.pexels.com/license/) allows free use and changes, commercial use included; attribution is not required.
+
+
+## Wikimedia Commons photographs — CC BY / CC BY-SA / public domain (CITY DOORS, core-v25)
+
+The CITY DOORS look carries 24 photographs of front doors in London and Amsterdam from Wikimedia Commons
+(core/src/modes/city-doors-assets.js). Changes: each photo is aligned (perspective-corrected and cropped), recoloured as
+a printed picture and animated. Each photo is used under its own licence, listed below; the look shows the same credits
+on its credits card. **Gig use only** (Ajit, 16 Oct 2026): not for a public release until owned photos replace them.
+
+- London: Ted Potters, Public domain, https://commons.wikimedia.org/wiki/File:Door_59A_Portobello_Road_-_2024-09-24.jpg
+- London: Garry Knight, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Multi-Coloured_Door_RAU_antiques_shop_at_Islington_Green.jpg
+- London: Garry Knight from London, England, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Red,_Black_and_Blue_(8482625858).jpg
+- London: DavideGorla, CC BY 2.0, https://commons.wikimedia.org/wiki/File:The_house_of_love.jpg
+- London: Garry Knight from London, England, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Pink_with_Portholes_(6330704767).jpg
+- London: Garry Knight from London, England, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Painted_Door_(4889080506).jpg
+- London: Anthony O'Neil, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:A_floral_welcome_-_geograph.org.uk_-_7606312.jpg
+- London: Chiswick Chap, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:20210602_115032_Doorway_of_Thamescote_house,_Chiswick_Mall.jpg
+- London: Tim Green from Bradford, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Blue_Door,_The_Calls,_Leeds_(3392378671).jpg
+- London: Jim Osley, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Front_door_and_fanlight,_No._40_Myddelton_Square_-_geograph.org.uk_-_5255160.jpg
+- London: Kyle Taylor from London, 84 Countries, CC BY 2.0, https://commons.wikimedia.org/wiki/File:The_East_End_-_Columbia_Road_-_12_(3318261178).jpg
+- London: Willem, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Moonlighting_Nightclub_London.jpg
+- Amsterdam: Ceescamel, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2021_Willemsparkweg_101-103,_Asd_(3).jpg
+- Amsterdam: Rudolphous (talk), CC BY-SA 3.0 nl, https://commons.wikimedia.org/wiki/File:Amsterdam_-_Prinsengracht_277-1.JPG
+- Amsterdam: Kleon3, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Amsterdam,_KNSM-eiland,_Barcelona_(31).jpg
+- Amsterdam: Rudolphous, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Amsterdam_-_Herengracht_295.JPG
+- Amsterdam: Spider, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Amsterdam_Oudeschans_20_door.jpg
+- Amsterdam: Ymblanter, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amsterdam_Sint_Antoniesbreestraat_16_door.jpg
+- Amsterdam: Kleon3, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2025_Amsterdam,_Sint_Jansstraat_63-69.jpg
+- Amsterdam: A. J. van der Wal, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Deur_met_sculptuur_van_Sint_Lucas_-_Amsterdam_-_20320092_-_RCE.jpg
+- Amsterdam: A. J. van der Wal, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Deur_met_wapen_-_Amsterdam_-_20320093_-_RCE.jpg
+- Amsterdam: A. J. van der Wal, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Ingangspartij_voorgevel,_detail_deur_met_anker,_op_de_eerste_verdieping_-_Amsterdam_-_20356992_-_RCE.jpg
+- Amsterdam: Marcelmulder68, CC BY-SA 3.0 nl, https://commons.wikimedia.org/wiki/File:Berlagelyceum,_deur.JPG
+- Amsterdam: Dietmar Rabich, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Waag_--_2015_--_7261.jpg

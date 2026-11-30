@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJbeat · live visuals that listen</title>
+<meta name="description" content="DJbeat is live visuals for DJs and club nights. Open it in your browser, let it hear the music, and 36 looks move with the beat. No install, no account, works offline at gigs.">
+<meta property="og:title" content="DJbeat · live visuals that listen">
+<meta property="og:description" content="Open it in your browser, let it hear the music, and 36 looks move with the beat.">
+<meta property="og:image" content="https://ajan-it.github.io/DJ-Beat/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0A18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230E0A18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23B18CFF' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23FF2D95'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --night:#0E0A18;      /* the page: violet-black, the app's night */
+    --paper:#F4EFE4;      /* text */
+    --haze:#A49DB8;       /* quieter text */
+    --violet:#B18CFF;     /* actions */
+    --magenta:#FF2D95;    /* the one live dot */
+    --cyan:#2DE2E6;       /* keyboard focus */
+    --rule:rgba(244,239,228,.14);
+    --display:"DIN Condensed","Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow","Roboto Condensed",sans-serif;
+    --text:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --gutter:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--night);color:var(--paper);-webkit-text-size-adjust:100%}
+  body{font:400 17px/1.6 var(--text);background:var(--night)}
+  a{color:var(--violet)}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
+  img,video{display:block;max-width:100%}
+
+  /* the hero: the visuals themselves, edge to edge, with the name over them */
+  .hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+  .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.72) saturate(1.1)}
+  /* the reel has bright frames (the skater's cream sky): the type sits on a scrim that holds on every frame */
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(14,10,24,.15) 0%,rgba(14,10,24,.55) 40%,rgba(14,10,24,.82) 70%,var(--night) 100%)}
+  .hero-inner{padding:0 var(--gutter) clamp(36px,7vh,72px);width:100%}
+  .wordmark{font-family:var(--display);font-weight:700;font-stretch:condensed;line-height:.82;letter-spacing:-.01em;
+    font-size:clamp(96px,22vw,300px);margin-left:-.04em}
+  .wordmark .dot{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--magenta);margin-left:.06em;
+    vertical-align:.08em}
+  .lede{max-width:34ch;font-size:clamp(20px,2.2vw,26px);line-height:1.4;margin-top:22px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:28px;align-items:center}
+  .btn{display:inline-block;font:600 17px/1 var(--text);text-decoration:none;padding:16px 26px;border-radius:999px}
+  .btn-main{background:var(--violet);color:var(--night)}
+  .btn-main:hover{background:#C4A8FF}
+  .btn-quiet{color:var(--paper);border:1.5px solid rgba(244,239,228,.45)}
+  .btn-quiet:hover{border-color:var(--paper)}
+  .fine{color:var(--haze);font-size:15px;margin-top:14px}
+
+  main{padding:0 var(--gutter)}
+  section{padding:clamp(56px,9vw,112px) 0 0}
+  h2{font-family:var(--display);font-weight:700;font-stretch:condensed;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.005em}
+  h3{font-size:19px;font-weight:650;line-height:1.3}
+  .intro{max-width:60ch;color:var(--haze);margin-top:14px}
+
+  /* the looks: a wall of real frames, as a set list of what you can play */
+  .wall{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,40vw),1fr));gap:28px 18px;margin-top:36px}
+  .wall img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#1A1428}
+  .wall span{display:block;margin-top:8px;font-size:15px;color:var(--haze)}
+  .more{margin-top:24px;color:var(--haze);max-width:64ch}
+
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:36px;max-width:1100px}
+  .steps li{counter-increment:s}
+  .steps li::before{content:counter(s);display:block;font-family:var(--display);font-weight:700;font-size:64px;line-height:1;color:var(--violet);margin-bottom:8px}
+  .steps p{color:var(--haze);margin-top:6px;max-width:36ch}
+
+  .does{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px 48px;margin-top:36px;max-width:1100px}
+  .does p{color:var(--haze);margin-top:6px}
+
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 64px;max-width:1100px}
+  .two ul{list-style:none;margin-top:18px}
+  .two li{padding:12px 0;border-top:1px solid var(--rule);color:var(--haze)}
+  .two li strong{color:var(--paper);font-weight:600}
+
+  .close{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:28px}
+  footer{padding:clamp(64px,9vw,112px) var(--gutter) 40px;color:var(--haze);font-size:15px}
+  footer p+p{margin-top:6px}
+
+  @media (prefers-reduced-motion:reduce){.hero video{display:none}}
+  @media (max-width:560px){.btn{width:100%;text-align:center}.wordmark{font-size:31vw}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="poster" src="assets/reel-poster.jpg" alt="">
+  <video autoplay muted loop playsinline preload="auto" poster="assets/reel-poster.jpg" aria-hidden="true">
+    <source src="assets/reel.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <h1 class="wordmark">DJbeat<span class="dot" aria-hidden="true"></span></h1>
+    <p class="lede">Live visuals that listen to the music. Open it in your browser, let it hear the room, and the picture moves with the beat.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="app/">Open DJbeat</a>
+      <a class="btn btn-quiet" href="app/index.html" download="djbeat-v44b.html">Download for gigs</a>
+    </div>
+    <p class="fine">Free. No install, no account. Best in Chrome or Edge on a laptop. The download is one 47 MB file that works without internet.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="looks">
+    <h2 id="looks">36 looks, each one hears the beat</h2>
+    <p class="intro">Every frame below was taken from DJbeat playing along to its demo beat. Switch between looks by hand, or let AUTO cut on the phrase.</p>
+    <ul class="wall">
+      <li><img src="assets/looks/needle_skater.jpg" alt="A roller skater circling a spinning record, painting a gold line" loading="lazy" width="640" height="360"><span>needle skater</span></li>
+      <li><img src="assets/looks/gold_tunnel.jpg" alt="A tunnel of glowing gold lights" loading="lazy" width="640" height="360"><span>gold tunnel</span></li>
+      <li><img src="assets/looks/skater_wires.jpg" alt="A drawn skater riding along power lines at sunset" loading="lazy" width="640" height="360"><span>skater wires</span></li>
+      <li><img src="assets/looks/dice_wall.jpg" alt="A wall of black, white and red dice" loading="lazy" width="640" height="360"><span>dice wall</span></li>
+      <li><img src="assets/looks/wire_dither.jpg" alt="Rooftops and telephone wires printed in two inks" loading="lazy" width="640" height="360"><span>rooftop wires</span></li>
+      <li><img src="assets/looks/graffiti_wall.jpg" alt="A painted wall between stacks of speakers" loading="lazy" width="640" height="360"><span>graffiti wall</span></li>
+      <li><img src="assets/looks/nature_cycles.jpg" alt="Pixelated landscape in yellow, green and brown" loading="lazy" width="640" height="360"><span>nature cycles</span></li>
+      <li><img src="assets/looks/disco45.jpg" alt="Close up of a white vinyl record turning" loading="lazy" width="640" height="360"><span>the 45</span></li>
+      <li><img src="assets/looks/cube_tunnel.jpg" alt="A tunnel built from cubes" loading="lazy" width="640" height="360"><span>cube tunnel</span></li>
+      <li><img src="assets/looks/sf_nebula.jpg" alt="A glowing nebula" loading="lazy" width="640" height="360"><span>nebula</span></li>
+      <li><img src="assets/looks/strata.jpg" alt="Layered landscape under a night sky" loading="lazy" width="640" height="360"><span>strata</span></li>
+      <li><img src="assets/looks/xy_scope.jpg" alt="A green oscilloscope trace" loading="lazy" width="640" height="360"><span>xy scope</span></li>
+      <li><img src="assets/looks/cube_cloud.jpg" alt="Dark cubes lit in bands of colour" loading="lazy" width="640" height="360"><span>cube cloud</span></li>
+      <li><img src="assets/looks/pp_godrays.jpg" alt="Rays of light spreading from a point" loading="lazy" width="640" height="360"><span>god rays</span></li>
+      <li><img src="assets/looks/ribbons.jpg" alt="Thin ribbons of light waving across the screen" loading="lazy" width="640" height="360"><span>ribbons</span></li>
+    </ul>
+    <p class="more">Also in the set: dark train, red doors, tech wall, strands, fog sphere, dot matrix, data field, ember storm, flow, arc, warp, dithering and more.</p>
+  </section>
+
+  <section aria-labelledby="start">
+    <h2 id="start">From laptop to screen in a minute</h2>
+    <ol class="steps">
+      <li><h3>Open DJbeat</h3><p>In Chrome or Edge on your laptop. It starts in the browser, nothing to install.</p></li>
+      <li><h3>Choose the sound</h3><p>Mic hears the room, track plays a file from your laptop, demo plays a beat so you can try it at home.</p></li>
+      <li><h3>Send it to the screen</h3><p>Projector opens a clean window for the big screen. Pick looks yourself, or press AUTO and it runs the show with the music.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="does">
+    <h2 id="does">What it does at a gig</h2>
+    <div class="does">
+      <div><h3>Finds the beat on its own</h3><p>It locks to the kick in a few bars and keeps time through breaks, builds and drops.</p></div>
+      <div><h3>Plays your genre</h3><p>Presets for hip hop, afro and amapiano, house and disco, techno, trance, dubstep and drum and bass set the pace and the colours.</p></div>
+      <div><h3>Moves you play live</h3><p>Cut, flash, punch, flip, stutter and black, each one quantised to the beat. Mute the mic or switch the screen off in one press.</p></div>
+      <div><h3>Your phone as the controller</h3><p>Scan a code and the whole desk is on your phone, so the laptop can stay by the projector.</p></div>
+      <div><h3>Shape and colour by hand</h3><p>Every look has its own controls. Press play on any one to see what it does, then save the settings as a recipe.</p></div>
+      <div><h3>No internet at the venue</h3><p>Download the file once and it runs offline. Nothing is loaded from the web during your set.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="need">
+    <div class="two">
+      <div>
+        <h2 id="need">What you need</h2>
+        <ul>
+          <li><strong>A laptop</strong> made in the last few years. Mac or Windows.</li>
+          <li><strong>Chrome or Edge</strong>, kept up to date. Safari 17 works too.</li>
+          <li><strong>Graphics that run WebGL2.</strong> Almost every laptop from 2018 on does.</li>
+          <li><strong>A microphone,</strong> the laptop's own is enough, or the music as a file.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="privacy">Your sound stays with you</h2>
+        <ul>
+          <li><strong>Nothing is recorded or uploaded.</strong> The music is analysed on your laptop, moment by moment.</li>
+          <li><strong>No account, no tracking.</strong> This page sets no cookies.</li>
+          <li><strong>The phone link</strong> uses a pairing service on the internet for a few seconds, then the phone and laptop talk directly.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="close">
+      <a class="btn btn-main" href="app/">Open DJbeat</a>
+      <a class="btn btn-quiet" href="app/index.html" download="djbeat-v44b.html">Download for gigs</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>DJbeat version 44b. © 2026 Ajit Anand.</p>
+  <p>Built with open source software, including Three.js and Paper Shaders. <a href="notices.txt">Credits and licences</a></p>
+</footer>
+
+</body>
+</html>
